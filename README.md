@@ -1,0 +1,37 @@
+# RIXARA.EXE (RUNNING BARELY) — Source Assets
+
+Source pack for the mini-doc: trimmed clips, music, and web captures.
+
+## Layout
+
+- `rixara_assets/clips/` — 20 trimmed MP4s, H.264 1920x1080@60 + AAC 48 kHz stereo, 0.5 s pad each side
+- `rixara_assets/music/` — 3 DDLC OST tracks (MP3 48 kHz stereo)
+- `rixara_assets/web/` — 4 web captures, 1920x1080 PNG
+- `rixara_assets_SOURCES.md` — source URLs, timestamps, durations
+
+## Clip list
+
+| ID | Source | Timestamp | Duration |
+|----|--------|-----------|----------|
+| C01 | 264WTOu5i5I | 00:00:10–00:00:21 | 12.0 s |
+| C02 | 264WTOu5i5I | 00:02:39–00:02:54 | 16.0 s |
+| C03 | 4AGnvSxxj4M | 02:38:49–02:39:06 | 18.0 s |
+| C04 | oGGWD61u9rU | 00:02:35–00:02:46 | 12.0 s |
+| C05 | M7VdxNZpMmg | 01:55:13–01:55:31 | 19.0 s |
+| C06 | M7VdxNZpMmg | 01:17:34–01:17:53 | 20.0 s |
+| C07 | CDsC46kYsh8 | 01:08:40–01:09:11 | 32.0 s |
+| C07b | CDsC46kYsh8 | 01:16:30–01:16:43 | 14.0 s |
+| C08 | dAZcao0uqv4 | 04:10:49–04:11:06 | 18.0 s |
+| C09 | xQd2mmR1fGc | 00:30:19–00:30:41 | 23.0 s |
+| C10 | I2WIqAggDX4 | 00:03:19–00:03:36 | 18.0 s |
+| C11 | 4AGnvSxxj4M | 00:06:49–00:07:13 | 25.0 s |
+| C12 | M7VdxNZpMmg | 01:31:29–01:31:49 | 21.0 s |
+| C13 | a17dPB9ChaI | 00:25:20–00:25:39 | 20.0 s |
+| C14 | M7VdxNZpMmg | 02:03:04–02:03:29 | 26.0 s |
+| C15 | 4AGnvSxxj4M | 02:36:29–02:36:51 | 23.0 s |
+| C16 | a17dPB9ChaI | 04:34:20–04:34:41 | 22.0 s |
+| C17 | 4AGnvSxxj4M | 00:00:00–00:00:09 | 9.5 s |
+| C18 | M7VdxNZpMmg | 00:00:00–00:00:08 | 8.5 s |
+| C20 | dAZcao0uqv4 | 00:45:27–00:45:43 | 17.0 s |
+
+Notes: C17/C18 start at 00:00:00 so they have no pre-roll (0.5 s shorter). There is no C19 in the source list.
