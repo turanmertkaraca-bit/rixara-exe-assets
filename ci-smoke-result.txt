@@ -1,0 +1,22 @@
+=== probe 1 ===
+ERROR: [youtube] a14OO9F4HkI: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+=== probe 2 (big vod) ===
+ERROR: [youtube] vI4B6d_qa4Y: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+=== section download (short) ===
+[youtube] Extracting URL: https://www.youtube.com/watch?v=a14OO9F4HkI
+[youtube] a14OO9F4HkI: Downloading webpage
+[youtube] a14OO9F4HkI: Downloading initial data API JSON
+[youtube] a14OO9F4HkI: Downloading visionos player API JSON
+ERROR: [youtube] a14OO9F4HkI: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+=== section download (big vod 60s @ 33min) ===
+[youtube] Extracting URL: https://www.youtube.com/watch?v=vI4B6d_qa4Y
+[youtube] vI4B6d_qa4Y: Downloading webpage
+[youtube] vI4B6d_qa4Y: Downloading visionos player API JSON
+ERROR: [youtube] vI4B6d_qa4Y: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+real	0m0.961s
+user	0m0.255s
+sys	0m0.048s
+=== files ===
+ls: cannot access 'smoke*.mp4': No such file or directory
+smoke*.mp4: smoke*.mp4: No such file or directory
