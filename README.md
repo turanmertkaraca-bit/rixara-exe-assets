@@ -35,3 +35,20 @@ Source pack for the mini-doc: trimmed clips, music, and web captures.
 | C20 | dAZcao0uqv4 | 00:45:27–00:45:43 | 17.0 s |
 
 Notes: C17/C18 start at 00:00:00 so they have no pre-roll (0.5 s shorter). There is no C19 in the source list.
+
+## Addon clips (from the deep-cut guide)
+
+`rixara_assets/clips_addon/` holds 57 extra clips mined from the *Rixara Addon Guide*:
+`B01`–`B28` (bonus, lore, tech flexes, comedy, the YouTube-editor roast, heart/community),
+`S01`–`S16` (Part 2 emotional/deep-cut material), plus sub-beats the guide lists inside a single
+ID (`B05b`, `B07b`, `B07c`, `B10b`–`B10d`, `B15b`, `B15c`, `B18b`, `B28b`, `B28c`, `S12b`, `S15b`, `S16b`).
+
+- Format: H.264 1080p + AAC, same 0.5 s pad each side
+- Every file is under 100 MB (GitHub's hard limit); the longest clips are bitrate-capped
+- `rixara_assets/clips_addon/manifest.csv` — clip_id, video_id, source_url, start_tc, end_tc, seconds, note
+
+Notes:
+- 57 files for 44 guide IDs: the guide packs several distinct moments under one ID, and each was cut
+  separately so nothing is lost (e.g. `B05` is the 5.5-min Teto filter demo, `B05b` is the sung
+  *Escape from the City* beat inside it).
+- `B01` is a YouTube Short, so it is vertical (1080x1920).
