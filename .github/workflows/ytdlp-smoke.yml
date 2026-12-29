@@ -13,16 +13,39 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          python3 -m pip install -q --break-system-packages -U yt-dlp || pip3 install -q -U yt-dlp
-          yt-dlp --version; ffmpeg -version | head -1
-      - name: Probe YouTube access from runner
+          python3 -m pip install -q --break-system-packages -U yt-dlp
+          yt-dlp --version | tee .work_smoke.txt
+          ffmpeg -version | head -1 | tee -a .work_smoke.txt
+      - name: Probe YouTube access
+        continue-on-error: true
         run: |
-          set -x
-          yt-dlp --no-warnings --skip-download --print "%(title)s | %(duration)s" "https://www.youtube.com/watch?v=a14OO9F4HkI"
-          yt-dlp --no-warnings --skip-download --print "%(title)s | %(duration)s" "https://www.youtube.com/watch?v=vI4B6d_qa4Y"
-          yt-dlp --no-warnings -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" --download-sections "*0-8" \
-                 -o "smoke.%(ext)s" "https://www.youtube.com/watch?v=a14OO9F4HkI" && ls -la smoke.*
-          yt-dlp --no-warnings -f "bv*[ext=mp4][vcodec^=avc1][width<=1920][height<=1920]+ba[ext=m4a]/b" \
+          set +e
+          {
+          echo "=== probe 1 ==="
+          yt-dlp --no-warnings --skip-download --print "%(title)s | %(duration)s" "https://www.youtube.com/watch?v=a14OO9F4HkI" 2>&1
+          echo "=== probe 2 (big vod) ==="
+          yt-dlp --no-warnings --skip-download --print "%(title)s | %(duration)s" "https://www.youtube.com/watch?v=vI4B6d_qa4Y" 2>&1
+          echo "=== section download (short) ==="
+          yt-dlp --no-warnings -f "bv*[height<=1080][ext=mp4][vcodec^=avc1]+ba[ext=m4a]/b" \
+                 --download-sections "*0-8" -o "smoke.%(ext)s" \
+                 "https://www.youtube.com/watch?v=a14OO9F4HkI" 2>&1 | tail -5
+          echo "=== section download (big vod 60s @ 33min) ==="
+          time yt-dlp --no-warnings -f "bv*[ext=mp4][vcodec^=avc1][width<=1920][height<=1920]+ba[ext=m4a]/b" \
                  --download-sections "*1992.5-2052.5" -o "smoke2.%(ext)s" \
-                 "https://www.youtube.com/watch?v=vI4B6d_qa4Y" && ls -la smoke2.*
-          ffprobe -v error -show_entries format=duration -of csv=p=0 smoke2.* || true
+                 "https://www.youtube.com/watch?v=vI4B6d_qa4Y" 2>&1 | tail -8
+          echo "=== files ==="
+          ls -la smoke*.mp4 2>&1
+          for f in smoke*.mp4; do echo -n "$f: "; ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" 2>&1; done
+          } > smoke-result.txt 2>&1
+      - name: Upload result file
+        if: always()
+        run: |
+          ls -la smoke-result.txt .work_smoke.txt 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-result
+          path: |
+            smoke-result.txt
+            .work_smoke.txt
+            smoke*.mp4
