@@ -1,0 +1,28 @@
+name: yt-dlp smoke test
+on:
+  push:
+    paths:
+      - '.github/workflows/ytdlp-smoke.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg + yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q --break-system-packages -U yt-dlp || pip3 install -q -U yt-dlp
+          yt-dlp --version; ffmpeg -version | head -1
+      - name: Probe YouTube access from runner
+        run: |
+          set -x
+          yt-dlp --no-warnings --skip-download --print "%(title)s | %(duration)s" "https://www.youtube.com/watch?v=a14OO9F4HkI"
+          yt-dlp --no-warnings --skip-download --print "%(title)s | %(duration)s" "https://www.youtube.com/watch?v=vI4B6d_qa4Y"
+          yt-dlp --no-warnings -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b" --download-sections "*0-8" \
+                 -o "smoke.%(ext)s" "https://www.youtube.com/watch?v=a14OO9F4HkI" && ls -la smoke.*
+          yt-dlp --no-warnings -f "bv*[ext=mp4][vcodec^=avc1][width<=1920][height<=1920]+ba[ext=m4a]/b" \
+                 --download-sections "*1992.5-2052.5" -o "smoke2.%(ext)s" \
+                 "https://www.youtube.com/watch?v=vI4B6d_qa4Y" && ls -la smoke2.*
+          ffprobe -v error -show_entries format=duration -of csv=p=0 smoke2.* || true
