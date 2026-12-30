@@ -52,3 +52,12 @@ Notes:
   separately so nothing is lost (e.g. `B05` is the 5.5-min Teto filter demo, `B05b` is the sung
   *Escape from the City* beat inside it).
 - `B01` is a YouTube Short, so it is vertical (1080x1920).
+
+## Late-2026 Shorts pack (`rixara_assets/shorts_raw/`)
+
+19 source clips for the Shorts pack, cut from two late-2026 VODs
+(`TT3ZstdJSs8` and `7LAzGlwvY1I`) with a ~2 s pad on each side.
+
+- 19 MP4s + `manifest.csv` (filename, duration_s, resolution, size_mb, source, start_tc, end_tc, note)
+- H.264 High, 1920x1080, yuv420p, 60 fps; AAC 192k, 48 kHz stereo
+- CRF 22; 577 MB total, every file under 80 MB (largest SH04 at 61 MB)
