@@ -61,3 +61,26 @@ Notes:
 - 19 MP4s + `manifest.csv` (filename, duration_s, resolution, size_mb, source, start_tc, end_tc, note)
 - H.264 High, 1920x1080, yuv420p, 60 fps; AAC 192k, 48 kHz stereo
 - CRF 22; 577 MB total, every file under 80 MB (largest SH04 at 61 MB)
+
+## Shorts pack, Batches 2–5 (`shorts_raw_b2/` … `shorts_raw_b5/`)
+
+74 clips cut from 10 late-2026 VODs with the ±5 s buffered ranges preserved.
+
+| Folder | Clips | Size |
+|--------|-------|------|
+| `shorts_raw_b2/` | 25 | 601 MB |
+| `shorts_raw_b3/` | 22 | 781 MB |
+| `shorts_raw_b4/` | 12 | 380 MB |
+| `shorts_raw_b5/` | 15 | 517 MB |
+
+## Shorts pack, Batches 7 & 8 (`shorts_raw_b7/`, `shorts_raw_b8/`)
+
+40 more clips from 6 VODs.
+
+| Folder | Clips | Size | Largest |
+|--------|-------|------|---------|
+| `shorts_raw_b7/` | 18 | 657 MB | 83.2 MB (B7-05a) |
+| `shorts_raw_b8/` | 22 | 871 MB | 89.6 MB (B8-10) |
+
+Each shorts folder carries a `manifest.csv` with
+`file,url,start,end,raw_start,raw_end,duration_sec,resolution,filesize_bytes`.
