@@ -84,3 +84,17 @@ Notes:
 
 Each shorts folder carries a `manifest.csv` with
 `file,url,start,end,raw_start,raw_end,duration_sec,resolution,filesize_bytes`.
+
+## Shorts pack, Batches 9 & 10 (`shorts_raw_b9/`, `shorts_raw_b10/`)
+
+| Folder | Clips | Size | Largest |
+|--------|-------|------|---------|
+| `shorts_raw_b9/` | 45 | 1.64 GB | 89.5 MB (B9-03_b) |
+| `shorts_raw_b10/` | 36 | 1.68 GB | 85.7 MB |
+
+Manifest columns for these two batches: `filename,vod_id,start,end,duration_sec,size_mb`.
+
+**Sensitive source note:** the four clips from VOD `Et2NyY272wk`
+(`B9-15_a`, `B9-15_b`, `B9-15_c`, `B9-18_d`) were **re-encoded** (not stream-copied)
+so the output contains exactly the requested range and no pre-roll packets.
+No requested range in either batch overlaps 02:16:25 or 02:18:20 of that VOD.
